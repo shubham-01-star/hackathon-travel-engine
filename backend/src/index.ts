@@ -46,6 +46,7 @@ async function main(): Promise<void> {
 
   // 3. Create Express app
   const app = express();
+  app.set('trust proxy', 1);
 
   // ── X-Request-ID for traceability ───────────────────────────────────
   app.use((_req, res, next) => {

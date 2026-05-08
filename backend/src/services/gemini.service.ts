@@ -21,6 +21,76 @@ import type {
 
 /** Authenticated Gemini SDK client, initialized once at module load. */
 const ai = new GoogleGenAI({ apiKey: config.GEMINI_API_KEY });
+const GEMINI_MODELS = ['gemini-2.5-flash', 'gemini-2.5-flash-lite'] as const;
+
+function isTransientGeminiError(error: unknown): boolean {
+  const text = error instanceof Error ? error.message : String(error);
+  return (
+    text.includes('"code":503') ||
+    text.includes('UNAVAILABLE') ||
+    text.includes('high demand') ||
+    text.includes('RESOURCE_EXHAUSTED') ||
+    text.includes('"code":429')
+  );
+}
+
+function delay(ms: number): Promise<void> {
+  return new Promise((resolve) => setTimeout(resolve, ms));
+}
+
+async function generateWithRetry(
+  contents: string,
+  label: string
+): Promise<string> {
+  let lastError: unknown;
+
+  for (const model of GEMINI_MODELS) {
+    for (let attempt = 1; attempt <= 3; attempt += 1) {
+      try {
+        const response = await ai.models.generateContent({
+          model,
+          contents,
+          config: {
+            systemInstruction: SYSTEM_INSTRUCTION,
+            responseMimeType: 'application/json',
+            responseSchema: itinerarySchema,
+            temperature: 0.3,
+          },
+        });
+
+        if (!response.text) {
+          throw new Error(`Empty response from Gemini during ${label}`);
+        }
+
+        if (model !== GEMINI_MODELS[0] || attempt > 1) {
+          logger.info('Gemini request recovered', { label, model, attempt });
+        }
+
+        return response.text;
+      } catch (error: unknown) {
+        lastError = error;
+        if (!isTransientGeminiError(error)) {
+          throw error;
+        }
+
+        logger.warn('Transient Gemini error, retrying', {
+          label,
+          model,
+          attempt,
+          error: error instanceof Error ? error.message : String(error),
+        });
+
+        if (attempt < 3) {
+          await delay(750 * attempt);
+        }
+      }
+    }
+  }
+
+  throw lastError instanceof Error
+    ? lastError
+    : new Error(`Gemini ${label} failed after retries`);
+}
 
 // ─── System Instruction ─────────────────────────────────────────────────────
 
@@ -213,22 +283,8 @@ export async function generateItinerary(
     vibe: req.vibe,
   });
 
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: userPrompt,
-    config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
-      responseMimeType: 'application/json',
-      responseSchema: itinerarySchema,
-      temperature: 0.3,
-    },
-  });
-
-  if (!response.text) {
-    throw new Error('Empty response from Gemini');
-  }
-
-  const parsed: ItineraryResponse = JSON.parse(response.text);
+  const text = await generateWithRetry(userPrompt, 'itinerary generation');
+  const parsed: ItineraryResponse = JSON.parse(text);
 
   logger.info('Itinerary generated successfully', {
     days: parsed.itinerary.length,
@@ -282,20 +338,6 @@ INSTRUCTIONS:
 5. Include a weather_adaptation field explaining how weather influenced the refined plan.
 `.trim();
 
-  const response = await ai.models.generateContent({
-    model: 'gemini-2.5-flash',
-    contents: refinePrompt,
-    config: {
-      systemInstruction: SYSTEM_INSTRUCTION,
-      responseMimeType: 'application/json',
-      responseSchema: itinerarySchema,
-      temperature: 0.3,
-    },
-  });
-
-  if (!response.text) {
-    throw new Error('Empty response from Gemini during refinement');
-  }
-
-  return JSON.parse(response.text);
+  const text = await generateWithRetry(refinePrompt, 'itinerary refinement');
+  return JSON.parse(text);
 }
