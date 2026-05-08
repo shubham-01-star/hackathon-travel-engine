@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Astra Travel | Premium Itinerary</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .glow-cyan {
+            box-shadow: 0 0 15px rgba(76, 215, 246, 0.3);
+        }
+        .glow-primary {
+            box-shadow: 0 0 20px rgba(173, 198, 255, 0.2);
+        }
+        body {
+            background-color: #10131a;
+            color: #e1e2ec;
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-surface-variant": "#c2c6d6",
+                        "primary-container": "#4d8eff",
+                        "surface-dim": "#10131a",
+                        "primary-fixed": "#d8e2ff",
+                        "on-error-container": "#ffdad6",
+                        "on-secondary-fixed": "#001f26",
+                        "accent-glow": "rgba(59, 130, 246, 0.5)",
+                        "background": "#10131a",
+                        "surface-container": "#1d2027",
+                        "on-error": "#690005",
+                        "text-primary": "#e2e8f0",
+                        "tertiary-container": "#df7412",
+                        "on-tertiary-container": "#461f00",
+                        "inverse-on-surface": "#2e3038",
+                        "tertiary": "#ffb786",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-tertiary-fixed": "#311400",
+                        "surface-container-highest": "#32353c",
+                        "error": "#ffb4ab",
+                        "glass-border": "rgba(255, 255, 255, 0.10)",
+                        "surface-variant": "#32353c",
+                        "outline": "#8c909f",
+                        "text-muted": "#64748b",
+                        "secondary-container": "#03b5d3",
+                        "on-secondary-container": "#00424e",
+                        "inverse-primary": "#005ac2",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "surface-tint": "#adc6ff",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "on-primary-container": "#00285d",
+                        "surface-container-lowest": "#0b0e15",
+                        "error-container": "#93000a",
+                        "surface-bright": "#363941",
+                        "on-primary-fixed": "#001a42",
+                        "secondary-fixed": "#acedff",
+                        "primary": "#adc6ff",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "surface": "#10131a",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "on-primary-fixed-variant": "#004395",
+                        "outline-variant": "#424754",
+                        "on-surface": "#e1e2ec",
+                        "surface-container-low": "#191b23",
+                        "on-secondary": "#003640",
+                        "on-primary": "#002e6a",
+                        "inverse-surface": "#e1e2ec",
+                        "surface-container-high": "#272a31",
+                        "secondary": "#4cd7f6",
+                        "on-background": "#e1e2ec",
+                        "on-tertiary": "#502400",
+                        "on-secondary-fixed-variant": "#004e5c"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "3rem",
+                        "container-padding": "2rem",
+                        "element-gap": "1rem",
+                        "card-padding": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"],
+                        "body-base": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+    body {
+      min-height: max(884px, 100dvh);
+    }
+  </style>
+  </head>
+<body class="bg-background text-on-surface font-body-base">
+<!-- TopAppBar -->
+<header class="bg-glass-surface backdrop-blur-md text-primary font-headline-md text-headline-md docked full-width top-0 border-b border-glass-border shadow-accent-glow flex justify-between items-center px-container-padding py-4 w-full fixed z-40">
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined cursor-pointer hover:bg-primary-container/20 p-2 rounded-full transition-all">menu</span>
+<h1 class="font-display-lg text-2xl md:text-display-lg text-primary tracking-tight">Astra Travel</h1>
+</div>
+<div class="flex items-center gap-4">
+<span class="material-symbols-outlined text-secondary">notifications</span>
+<div class="w-10 h-10 rounded-full bg-surface-container-highest border border-glass-border overflow-hidden">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3yYzQWtXoEAveB7MhqhUqAz0CWT28ha_Qwpn9IhgBdIh9YQQ2ShKPQxlB0nQMztCxP1T5jPkAaTOtaZVL_k48SciomK2MDWG1A1JiCNNYl54fnOojbA1_UG_sogfbLfOaZC_B3O3Bctp0uAgFEOlX87qoKtZ0LYzLvIj-Zutl13V76jFHpT5Ctv7B5OQs5WVQGxEdQ2uEgksUp1hQRbI23wqdaHrzffmxKQYlfM_H3U2052eGXmKj86hCBXMn7w0ZLMoBSLO9VIE"/>
+</div>
+</div>
+</header>
+<div class="flex min-h-screen pt-20">
+<!-- NavigationDrawer (Sidebar) -->
+<aside class="hidden lg:flex bg-surface-container dark:bg-surface-container backdrop-blur-xl h-full w-80 rounded-r-xl border-r border-glass-border shadow-2xl fixed inset-y-0 left-0 z-50 flex flex-col p-6 mt-20">
+<div class="mb-10 text-left">
+<div class="flex items-center gap-3 mb-4">
+<div class="w-12 h-12 rounded-xl bg-secondary-container flex items-center justify-center glow-cyan">
+<span class="material-symbols-outlined text-on-secondary-container">flight_takeoff</span>
+</div>
+<div>
+<h2 class="font-label-caps text-label-caps text-primary uppercase">Astra Travel</h2>
+<p class="font-headline-md text-lg text-secondary">Luxury Mediterranean</p>
+</div>
+</div>
+<div class="space-y-2 px-1">
+<p class="text-on-surface-variant text-sm font-medium">Premium Vibe • $12,500 Budget</p>
+<div class="h-1.5 w-full bg-surface-variant rounded-full overflow-hidden">
+<div class="h-full w-3/4 bg-secondary glow-cyan"></div>
+</div>
+</div>
+</div>
+<nav class="space-y-2">
+<!-- Overview -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined">dashboard</span>
+<span class="font-body-base text-body-base">Overview</span>
+</a>
+<!-- Itinerary (Active) -->
+<a class="flex items-center gap-4 px-4 py-3 bg-secondary-container/30 text-secondary rounded-lg font-bold transition-all" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">event_note</span>
+<span class="font-body-base text-body-base">Itinerary</span>
+</a>
+<!-- Documents -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined">description</span>
+<span class="font-body-base text-body-base">Documents</span>
+</a>
+<!-- Expenses -->
+<a class="flex items-center gap-4 px-4 py-3 text-on-surface-variant hover:text-on-surface hover:bg-white/5 transition-colors group" href="#">
+<span class="material-symbols-outlined">payments</span>
+<span class="font-body-base text-body-base">Expenses</span>
+</a>
+</nav>
+<div class="mt-auto glass-card rounded-xl p-4">
+<h3 class="font-label-caps text-secondary mb-2">QUICK STATS</h3>
+<ul class="space-y-3 text-sm">
+<li class="flex justify-between">
+<span class="text-on-surface-variant">Duration</span>
+<span class="text-on-surface font-semibold">7 Days</span>
+</li>
+<li class="flex justify-between">
+<span class="text-on-surface-variant">Vibe</span>
+<span class="text-on-surface font-semibold">Future Vibe</span>
+</li>
+<li class="flex justify-between">
+<span class="text-on-surface-variant">Est. Budget</span>
+<span class="text-secondary font-bold">$25k</span>
+</li>
+</ul>
+</div>
+</aside>
+<!-- Main Content Area -->
+<main class="flex-1 lg:ml-80 px-4 md:px-container-padding py-8 max-w-5xl mx-auto">
+<!-- Horizontal Day Tabs -->
+<div class="flex gap-4 mb-8 overflow-x-auto pb-2 scrollbar-hide">
+<button class="flex-shrink-0 px-6 py-2 rounded-full border border-secondary text-secondary font-semibold glow-cyan bg-secondary/10">Day 1</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-on-surface hover:border-white/20 transition-all">Day 2</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-on-surface hover:border-white/20 transition-all">Day 3</button>
+<button class="flex-shrink-0 px-6 py-2 rounded-full glass-card text-on-surface-variant hover:text-on-surface hover:border-white/20 transition-all">Day 4</button>
+</div>
+<!-- Weather Card -->
+<div class="glass-card rounded-2xl p-6 mb-10 flex items-center justify-between border-l-4 border-l-secondary glow-cyan">
+<div class="flex items-center gap-6">
+<div class="relative">
+<span class="material-symbols-outlined text-5xl text-secondary" style="font-variation-settings: 'FILL' 1;">light_mode</span>
+<div class="absolute -top-1 -right-1 w-3 h-3 bg-secondary rounded-full animate-pulse"></div>
+</div>
+<div>
+<p class="font-label-caps text-secondary mb-1">LOCAL WEATHER</p>
+<h2 class="font-headline-md text-3xl">22°C</h2>
+<p class="text-on-surface-variant font-medium">Neo-Tokyo, JP</p>
+</div>
+</div>
+<div class="text-right hidden sm:block">
+<p class="text-on-surface-variant text-sm">Partly Cloudy</p>
+<p class="text-secondary font-bold">H: 24° L: 18°</p>
+</div>
+</div>
+<!-- Vertical Timeline Section -->
+<div class="space-y-12 relative before:absolute before:left-6 md:before:left-12 before:top-4 before:bottom-4 before:w-0.5 before:bg-gradient-to-b before:from-secondary before:via-primary before:to-transparent">
+<!-- Activity Card 1 -->
+<div class="relative pl-16 md:pl-28">
+<!-- Dot -->
+<div class="absolute left-4 md:left-10 top-2 w-4 h-4 rounded-full bg-secondary glow-cyan border-4 border-background z-10"></div>
+<!-- Time Label -->
+<div class="absolute left-16 md:left-0 top-1.5 font-label-caps text-secondary text-sm">09:00</div>
+<div class="glass-card rounded-2xl p-card-padding hover:border-secondary/40 transition-all group overflow-hidden relative">
+<div class="absolute top-0 right-0 w-32 h-32 bg-secondary/5 rounded-full -mr-16 -mt-16 blur-3xl"></div>
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-md text-xl mb-2 text-on-surface group-hover:text-secondary transition-colors">Space Port Arrival</h3>
+<div class="flex gap-2 mb-3">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-semibold tracking-wide">TRANSPORT</span>
+<span class="px-3 py-1 bg-primary/20 text-primary rounded-full text-xs font-semibold tracking-wide border border-primary/30">ELITE</span>
+</div>
+<p class="text-on-surface-variant text-sm line-clamp-2">Terminal A-14 executive docking with dedicated concierge. Private gravity-assisted shuttle to main hub.</p>
+</div>
+<div class="text-left md:text-right border-t md:border-t-0 md:border-l border-glass-border pt-4 md:pt-0 md:pl-6">
+<p class="font-display-lg text-2xl text-on-surface">$500</p>
+<p class="text-xs text-secondary font-bold tracking-widest uppercase">Confirmed</p>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Card 2 -->
+<div class="relative pl-16 md:pl-28">
+<div class="absolute left-4 md:left-10 top-2 w-4 h-4 rounded-full bg-primary glow-primary border-4 border-background z-10"></div>
+<div class="absolute left-16 md:left-0 top-1.5 font-label-caps text-primary text-sm">12:00</div>
+<div class="glass-card rounded-2xl p-card-padding hover:border-primary/40 transition-all group relative overflow-hidden">
+<div class="flex flex-col md:flex-row gap-6">
+<div class="w-full md:w-32 h-32 rounded-xl overflow-hidden bg-surface-container-high">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-500" data-alt="A luxurious high-tech dining lounge with glowing neon accents and a panoramic view of a cosmic nebula through a large window. The interior features deep navy and electric blue tones, with sleek glass tables and minimalist white furniture. The lighting is soft and atmospheric, creating an exclusive and futuristic mood for a high-end traveler." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjfjpsGVT0-rvw7ltZNGIh94wTUV4fqZ4zxTLWe5dxdIwdZve8ZDQTWI2EF4bxmKCh1VBaiKQnvDMGmqYTGLeiAaf3kjtgcibzhXK3Cc6PIWVI-Ri3IR3BSiFndNl0N7oIv5zpJJO5sLHzLI0O9u5yRLyWBRBdU13X_bTR678Laz9gXvppB3VhJJ_gTdwVUzhbFvqcWGuf8tNKDg6hk2HzrpT6rF07eL820kFhmEA5tlTHII1-CtziK9giFLriXGbmrqzxWWTSMas"/>
+</div>
+<div class="flex-1">
+<h3 class="font-headline-md text-xl mb-2 text-on-surface group-hover:text-primary transition-colors">Nebula Lounge Lunch</h3>
+<div class="flex gap-2 mb-3">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-semibold tracking-wide">DINING</span>
+<span class="px-3 py-1 bg-secondary/20 text-secondary rounded-full text-xs font-semibold tracking-wide border border-secondary/30">VIP</span>
+</div>
+<div class="flex items-center justify-between">
+<p class="text-on-surface-variant text-sm">Fine dining with 360° celestial views.</p>
+<p class="font-display-lg text-2xl text-on-surface ml-4">$1,200</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Activity Card 3 -->
+<div class="relative pl-16 md:pl-28">
+<div class="absolute left-4 md:left-10 top-2 w-4 h-4 rounded-full bg-secondary glow-cyan border-4 border-background z-10"></div>
+<div class="absolute left-16 md:left-0 top-1.5 font-label-caps text-secondary text-sm">15:00</div>
+<div class="glass-card rounded-2xl p-card-padding hover:border-secondary/40 transition-all group bg-gradient-to-br from-white/10 to-transparent">
+<div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+<div>
+<h3 class="font-headline-md text-xl mb-2 text-on-surface group-hover:text-secondary transition-colors">Zero-G Sightseeing</h3>
+<div class="flex gap-2 mb-3">
+<span class="px-3 py-1 bg-surface-variant text-on-surface-variant rounded-full text-xs font-semibold tracking-wide">ADVENTURE</span>
+<span class="px-3 py-1 bg-tertiary-container text-on-tertiary-container rounded-full text-xs font-semibold tracking-wide">RARE</span>
+</div>
+<p class="text-on-surface-variant text-sm">Experience weightlessness over the rings of Saturn in a custom glass observation pod.</p>
+</div>
+<div class="text-left md:text-right border-t md:border-t-0 md:border-l border-glass-border pt-4 md:pt-0 md:pl-6 min-w-[120px]">
+<p class="font-display-lg text-2xl text-on-surface">$3,000</p>
+<span class="material-symbols-outlined text-secondary text-3xl mt-2 animate-bounce">rocket_launch</span>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden bg-surface/80 backdrop-blur-lg fixed bottom-0 w-full z-50 flex justify-around items-center px-4 py-3 pb-safe border-t border-glass-border shadow-[0_-4px_20px_rgba(3,181,211,0.2)] rounded-t-xl">
+<a class="flex flex-col items-center text-on-surface-variant opacity-60 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">explore</span>
+<span class="font-label-caps text-label-caps">Explore</span>
+</a>
+<a class="flex flex-col items-center text-secondary scale-110 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">flight_takeoff</span>
+<span class="font-label-caps text-label-caps">My Trips</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant opacity-60 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">bookmark</span>
+<span class="font-label-caps text-label-caps">Saved</span>
+</a>
+<a class="flex flex-col items-center text-on-surface-variant opacity-60 hover:opacity-100" href="#">
+<span class="material-symbols-outlined">person</span>
+<span class="font-label-caps text-label-caps">Profile</span>
+</a>
+</nav>
+</body></html>

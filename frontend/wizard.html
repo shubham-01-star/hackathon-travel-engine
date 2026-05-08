@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Astra Travel - Plan Your Journey</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;700&amp;family=Space+Grotesk:wght@500&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "tertiary-fixed-dim": "#ffb786",
+                        "surface-container-high": "#272a31",
+                        "surface": "#10131a",
+                        "on-secondary-fixed": "#001f26",
+                        "primary-fixed": "#d8e2ff",
+                        "surface-container-low": "#191b23",
+                        "on-background": "#e1e2ec",
+                        "on-tertiary-fixed": "#311400",
+                        "primary-fixed-dim": "#adc6ff",
+                        "on-primary-container": "#00285d",
+                        "glass-border": "rgba(255, 255, 255, 0.10)",
+                        "outline": "#8c909f",
+                        "glass-surface": "rgba(255, 255, 255, 0.05)",
+                        "on-primary-fixed": "#001a42",
+                        "secondary": "#4cd7f6",
+                        "error": "#ffb4ab",
+                        "on-secondary": "#003640",
+                        "on-surface-variant": "#c2c6d6",
+                        "surface-container": "#1d2027",
+                        "inverse-surface": "#e1e2ec",
+                        "secondary-fixed": "#acedff",
+                        "primary-container": "#4d8eff",
+                        "outline-variant": "#424754",
+                        "text-muted": "#64748b",
+                        "on-tertiary": "#502400",
+                        "surface-tint": "#adc6ff",
+                        "secondary-fixed-dim": "#4cd7f6",
+                        "tertiary": "#ffb786",
+                        "on-error-container": "#ffdad6",
+                        "surface-container-lowest": "#0b0e15",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "tertiary-container": "#df7412",
+                        "text-primary": "#e2e8f0",
+                        "on-secondary-fixed-variant": "#004e5c",
+                        "accent-glow": "rgba(59, 130, 246, 0.5)",
+                        "inverse-primary": "#005ac2",
+                        "background": "#10131a",
+                        "on-primary": "#002e6a",
+                        "error-container": "#93000a",
+                        "surface-dim": "#10131a",
+                        "on-tertiary-container": "#461f00",
+                        "on-secondary-container": "#00424e",
+                        "inverse-on-surface": "#2e3038",
+                        "surface-bright": "#363941",
+                        "surface-variant": "#32353c",
+                        "surface-container-highest": "#32353c",
+                        "on-primary-fixed-variant": "#004395",
+                        "on-error": "#690005",
+                        "on-surface": "#e1e2ec",
+                        "primary": "#adc6ff",
+                        "tertiary-fixed": "#ffdcc6",
+                        "secondary-container": "#03b5d3"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "section-margin": "3rem",
+                        "element-gap": "1rem",
+                        "container-padding": "2rem",
+                        "card-padding": "1.5rem"
+                    },
+                    "fontFamily": {
+                        "label-caps": ["Space Grotesk"],
+                        "body-base": ["Plus Jakarta Sans"],
+                        "headline-md": ["Plus Jakarta Sans"],
+                        "display-lg": ["Plus Jakarta Sans"]
+                    },
+                    "fontSize": {
+                        "label-caps": ["12px", {"lineHeight": "1.0", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                        "body-base": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-md": ["24px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "display-lg": ["48px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.05);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+        .active-glow {
+            box-shadow: 0 0 15px rgba(76, 215, 246, 0.3);
+        }
+        input::-webkit-outer-spin-button,
+        input::-webkit-inner-spin-button {
+            -webkit-appearance: none;
+            margin: 0;
+        }
+    </style>
+</head>
+<body class="bg-surface font-body-base text-on-surface antialiased min-h-screen flex flex-col">
+<!-- Background Image Overlay -->
+<div class="fixed inset-0 z-0 overflow-hidden">
+<img alt="Background" class="w-full h-full object-cover scale-110 filter brightness-50 contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuALL7JrYcCkTAYj60VLYjbMYxLELSFhsQM-IwuhG24p3SHnVChyCisPJwiJBEqOt79cyOZYp0pDZ_ZN6VOPp4G3S0GgJM_ToxjechTvlycvvPBQ1ShSUXGPnUEfvEVW1WiCPXVVJ58hVMTwpPbAYJFrnz7FKh6t24h3f_hooaz8nOJbCs5MMUgZNgyvTaVxZ97NVUpAVOIqESj_VJGiSEmYZ5B-qPRZRJ20ayPI3jCN9JPbotDH6tDP99XMbszkECMw8vnkctD5emk"/>
+<div class="absolute inset-0 bg-gradient-to-b from-surface/40 via-transparent to-surface/80"></div>
+</div>
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-50 flex justify-between items-center px-6 py-4 bg-white/5 backdrop-blur-md border-b border-white/10 docked full-width top-0">
+<div class="flex items-center gap-3">
+<div class="w-10 h-10 rounded-full overflow-hidden border border-white/20">
+<img alt="User Profile" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDWCFbFlMsXyHayl_huOOGAcZ3ESlB9ePzPYsMJ5w9N8Ungv8P-UuoL6FAsVOjjbltnKMofvBDQopwUPiBFi7DRk8oHKcNLrtyDh6i4W7tqFpD1Lxmi2G1j0FrWAaM27PV4gKGxWylWknWqrROt1wZXUflb8auWkx9k9q-T1_Al448VU3PJNRXhp6x4dzh8M_OH8fM0AKL8J9OIObDTZlmZc7sLNljrzrPaaXub-dRcGG2XPF-u7dd_ylHElfadZ2Rp9hUCd7bkpWk"/>
+</div>
+<span class="font-display-lg text-headline-md tracking-widest text-secondary uppercase">ASTRA TRAVEL</span>
+</div>
+<button class="text-on-surface-variant hover:text-primary transition-colors flex items-center justify-center p-2 rounded-full">
+<span class="material-symbols-outlined text-secondary" data-icon="notifications">notifications</span>
+</button>
+</header>
+<!-- Main Canvas -->
+<main class="relative z-10 flex-grow flex items-center justify-center px-6 pt-24 pb-32">
+<div class="glass-card w-full max-w-lg p-card-padding rounded-[16px] shadow-2xl">
+<div class="mb-8">
+<h1 class="font-headline-md text-headline-md text-on-surface mb-2">Build Your Odyssey</h1>
+<p class="text-on-surface-variant text-sm opacity-80">Where does the future take you?</p>
+</div>
+<form class="space-y-6">
+<!-- Destination -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-secondary">Destination</label>
+<div class="relative group">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-on-surface-variant group-focus-within:text-secondary transition-colors" data-icon="explore">explore</span>
+<input class="w-full bg-white/5 border border-white/10 rounded-xl py-3 pl-12 pr-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-secondary/50 focus:border-secondary transition-all outline-none" placeholder="Mars Colony, Neo-Tokyo, etc." type="text"/>
+</div>
+</div>
+<!-- Row: Days & Budget -->
+<div class="grid grid-cols-2 gap-4">
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-secondary">Days</label>
+<div class="relative">
+<input class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-secondary/50 focus:border-secondary outline-none" placeholder="7" type="number"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="event">event</span>
+</div>
+</div>
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-secondary">Budget (k$)</label>
+<div class="relative">
+<input class="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-secondary/50 focus:border-secondary outline-none" placeholder="25" type="number"/>
+<span class="material-symbols-outlined absolute right-4 top-1/2 -translate-y-1/2 text-on-surface-variant text-[18px]" data-icon="payments">payments</span>
+</div>
+</div>
+</div>
+<!-- Vibe Selector -->
+<div class="space-y-2">
+<label class="font-label-caps text-label-caps text-secondary">Travel Vibe</label>
+<div class="grid grid-cols-4 gap-2">
+<button class="flex flex-col items-center gap-1 p-2 rounded-xl bg-white/5 border border-white/10 hover:border-secondary transition-all group" type="button">
+<span class="material-symbols-outlined text-tertiary-fixed-dim" data-icon="nightlife">nightlife</span>
+<span class="text-[10px] font-label-caps uppercase text-on-surface-variant group-hover:text-on-surface">Neon</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 rounded-xl bg-secondary/10 border border-secondary active-glow transition-all group" type="button">
+<span class="material-symbols-outlined text-secondary" data-icon="rocket_launch">rocket_launch</span>
+<span class="text-[10px] font-label-caps uppercase text-secondary">Future</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 rounded-xl bg-white/5 border border-white/10 hover:border-secondary transition-all group" type="button">
+<span class="material-symbols-outlined text-primary" data-icon="water_drop">water_drop</span>
+<span class="text-[10px] font-label-caps uppercase text-on-surface-variant group-hover:text-on-surface">Zen</span>
+</button>
+<button class="flex flex-col items-center gap-1 p-2 rounded-xl bg-white/5 border border-white/10 hover:border-secondary transition-all group" type="button">
+<span class="material-symbols-outlined text-error" data-icon="diamond">diamond</span>
+<span class="text-[10px] font-label-caps uppercase text-on-surface-variant group-hover:text-on-surface">Elite</span>
+</button>
+</div>
+</div>
+<!-- Preferences Tags -->
+<div class="space-y-3">
+<label class="font-label-caps text-label-caps text-secondary">Preferences</label>
+<div class="flex flex-wrap gap-2">
+<span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-label-caps text-on-surface-variant cursor-pointer hover:bg-white/20 transition-colors">FIRST CLASS</span>
+<span class="px-3 py-1.5 rounded-full bg-secondary/20 border border-secondary/50 text-[11px] font-label-caps text-secondary cursor-pointer">AI GUIDED</span>
+<span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-label-caps text-on-surface-variant cursor-pointer hover:bg-white/20 transition-colors">ZERO-G</span>
+<span class="px-3 py-1.5 rounded-full bg-white/10 border border-white/20 text-[11px] font-label-caps text-on-surface-variant cursor-pointer hover:bg-white/20 transition-colors">OFF-GRID</span>
+</div>
+</div>
+<!-- Action -->
+<button class="w-full mt-4 bg-gradient-to-r from-[#3b82f6] to-[#06b6d4] py-4 rounded-xl font-headline-md text-on-primary-container text-sm font-bold tracking-widest shadow-[0_8px_20px_-4px_rgba(76,215,246,0.5)] active:scale-[0.98] transition-all" type="submit">
+                    GENERATE ITINERARY
+                </button>
+</form>
+</div>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pb-6 pt-3 bg-white/5 backdrop-blur-xl border-t border-white/10 docked full-width bottom-0 rounded-t-xl shadow-[0_-8px_30px_rgb(0,0,0,0.12)]">
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="explore">explore</span>
+<span class="font-label-caps text-label-caps mt-1">Explore</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="flight_takeoff">flight_takeoff</span>
+<span class="font-label-caps text-label-caps mt-1">Trips</span>
+</a>
+<a class="flex flex-col items-center justify-center text-secondary drop-shadow-[0_0_8px_rgba(76,215,246,0.5)] scale-110 duration-300 ease-out" href="#">
+<span class="material-symbols-outlined text-[32px]" data-icon="add_circle" style="font-variation-settings: 'FILL' 1;">add_circle</span>
+<span class="font-label-caps text-label-caps mt-1">Plan</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="nightlife">nightlife</span>
+<span class="font-label-caps text-label-caps mt-1">Lounge</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant opacity-60 hover:opacity-100 transition-opacity" href="#">
+<span class="material-symbols-outlined" data-icon="person">person</span>
+<span class="font-label-caps text-label-caps mt-1">Profile</span>
+</a>
+</nav>
+</body></html>
