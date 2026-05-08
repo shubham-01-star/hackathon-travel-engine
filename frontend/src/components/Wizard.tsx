@@ -9,14 +9,20 @@ export const Wizard = ({ onComplete }: { onComplete: () => void }) => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!destination) {
+    if (!destination.trim()) {
       setError("Please enter a destination");
       return;
     }
     setError(null);
     setIsLoading(true);
     try {
-      const itineraryData = await generateItinerary({ destination, days, budget, vibe, preferences });
+      const itineraryData = await generateItinerary({
+        destination: destination.trim(),
+        days: Math.min(Math.max(days, 1), 14),
+        budget: Math.max(budget, 1),
+        vibe,
+        preferences,
+      });
       setItinerary(itineraryData);
       onComplete();
     } catch (err: unknown) {
@@ -77,7 +83,7 @@ export const Wizard = ({ onComplete }: { onComplete: () => void }) => {
                   id="days-input"
                   aria-label="Number of travel days"
                   value={days}
-                  onChange={e => setDays(parseInt(e.target.value) || 1)}
+                    onChange={e => setDays(Math.min(Math.max(parseInt(e.target.value) || 1, 1), 14))}
                   className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-secondary/50 focus:border-secondary outline-none" 
                   placeholder="7" 
                   type="number"
@@ -94,7 +100,7 @@ export const Wizard = ({ onComplete }: { onComplete: () => void }) => {
                   id="budget-input"
                   aria-label="Budget in thousands of USD"
                   value={budget}
-                  onChange={e => setBudget(parseInt(e.target.value) || 1)}
+                    onChange={e => setBudget(Math.max(parseInt(e.target.value) || 1, 1))}
                   className="w-full bg-white/5 border border-white/10 rounded-xl py-3 px-4 text-on-surface placeholder:text-on-surface-variant/40 focus:ring-2 focus:ring-secondary/50 focus:border-secondary outline-none" 
                   placeholder="25" 
                   type="number"
@@ -135,17 +141,15 @@ export const Wizard = ({ onComplete }: { onComplete: () => void }) => {
               {availablePreferences.map(pref => {
                 const isActive = preferences.includes(pref);
                 return (
-                  <span 
+                  <button
                     key={pref}
-                    role="button"
-                    tabIndex={0}
                     aria-pressed={isActive}
+                    type="button"
                     onClick={() => togglePreference(pref)}
-                    onKeyDown={(e) => { if (e.key === 'Enter' || e.key === ' ') togglePreference(pref); }}
                     className={`px-3 py-1.5 border rounded-full text-[11px] font-label-caps cursor-pointer transition-colors ${isActive ? 'bg-secondary/20 border-secondary/50 text-secondary' : 'bg-white/10 border-white/20 text-on-surface-variant hover:bg-white/20'}`}
                   >
                     {pref}
-                  </span>
+                  </button>
                 )
               })}
             </div>

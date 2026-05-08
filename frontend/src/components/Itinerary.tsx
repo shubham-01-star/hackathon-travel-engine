@@ -29,18 +29,26 @@ export const Itinerary = () => {
           weather: itinerary.itinerary.map((d) => d.weather).filter(Boolean)
         })
       });
+
+      if (!response.ok) {
+        throw new Error(`Refine request failed with ${response.status}`);
+      }
       
       const reader = response.body?.getReader();
       const decoder = new TextDecoder();
-      if (!reader) return;
+      if (!reader) {
+        throw new Error('Streaming is not available in this browser.');
+      }
 
+      let buffer = '';
       while (true) {
         const { done, value } = await reader.read();
         if (done) break;
-        const chunk = decoder.decode(value, { stream: true });
-        const lines = chunk.split('\n\n');
+        buffer += decoder.decode(value, { stream: true });
+        const events = buffer.split('\n\n');
+        buffer = events.pop() ?? '';
         
-        for (const line of lines) {
+        for (const line of events) {
           if (line.startsWith('event: status')) {
             const dataStr = line.split('data: ')[1];
             if (dataStr) {
@@ -264,4 +272,3 @@ export const Itinerary = () => {
     </div>
   );
 };
-
